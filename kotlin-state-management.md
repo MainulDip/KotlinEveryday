@@ -1,7 +1,7 @@
 ## State management in kotlin (android and native)
 
-### Singleton Pattern:
-Kotlin uses object based storage pattern to act like Singleton in Java. Kotlin object can’t have any constructor, but "init" blocks are allowed, if some initialization code is necessary on the fly.
+### Singleton Pattern
+Kotlin uses object based storage pattern to act like Singleton in Java. Kotlin object can’t have any constructor, but "init" blocks are allowed, if some initialization code is necessary on the fly
 ```kotlin
 object SomeSingleton {
     init {
@@ -9,7 +9,7 @@ object SomeSingleton {
     }
 }
 ```
-The object will be instantiated and its init blocks will be executed lazily upon first access, in a thread-safe way. To achieve this, a Kotlin object actually relies on a Java static initialization block. The above Kotlin object will be compiled to the following equivalent Java-code:
+The object will be instantiated and its init blocks will be executed lazily upon first access, in a thread-safe way. To achieve this, a Kotlin object actually relies on a Java static initialization block. The above, Kotlin object will be compiled to the following equivalent Java-code:
 ```java
 public final class SomeSingleton {
    public static final SomeSingleton INSTANCE;
@@ -24,7 +24,7 @@ public final class SomeSingleton {
    }
 }
 ```
-> Some More Kotlin SingleTon
+> Some More Kotlin SingleTon:
 
 ```kotlin
 fun main() {
@@ -74,7 +74,7 @@ interface TestCompare<in T> {
 
 fun demo2(x: TestCompare<Number>): String {
     x.testCompareTo(1.0) // 1.0 has type Double, which is a subtype of Number
-    // Thus, you can assign x to a variable of type Comparable<Double>
+    // Thus, you can assign x to a variable of type :Comparable<Double>
     val y: TestCompare<Double> = x // OK!
     return "Test compare"
 }
@@ -99,7 +99,7 @@ object DemoObject : Source<Int> {
 ```kotlin
 @Composable
 fun Counter(){
-    var counter by remember { // delegations, delegated property
+    var counter by remember { // delegations / delegated property
         mutableStateOf(value = 0)
     }
     Button(onClick = { counter++ }, modifier = Modifier.padding(top = 77.dp, start = 27.dp)) {
